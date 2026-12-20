@@ -1,0 +1,264 @@
+/* Landing page only. Tokens and shared parts come from style.css. */
+
+section,
+footer {
+  padding: 96px 32px;
+}
+
+.heading {
+  max-width: 12em;
+  font-size: clamp(34px, 4.4vw, 60px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: min(100vh, 900px);
+  padding: 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+#field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each dot fades in with a delay set by its height, so the bolt strikes from the top. */
+#field circle {
+  animation: strike 0.5s both;
+}
+
+@keyframes strike {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #field circle {
+    animation: none;
+  }
+}
+
+.landing-header {
+  position: relative;
+  background: var(--ground);
+}
+
+.landing-header nav {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.hero-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 44px 32px 40px;
+}
+
+.hero h1 {
+  max-width: 9em;
+  font-size: clamp(44px, 6.2vw, 84px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.hero .between {
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.hero-lede {
+  max-width: 21em;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.caption {
+  padding: 6px 0 6px 12px;
+  background: var(--ground);
+  font-size: 14px;
+  color: var(--grey);
+}
+
+.caption span {
+  color: var(--cream);
+}
+
+.statement {
+  padding: 150px 32px;
+  text-align: center;
+}
+
+.statement p {
+  max-width: 21em;
+  margin: 0 auto;
+  font-size: clamp(26px, 3.1vw, 42px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.paper {
+  padding-top: 72px;
+  background: var(--paper);
+  color: var(--ground);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  padding: 18px 18px 20px;
+  background: #fffefa;
+  border-radius: var(--radius-large);
+}
+
+.cards h3 {
+  margin-bottom: 16px;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.card-figure {
+  display: flex;
+  border-top: 1px solid #ddd9cb;
+  border-bottom: 1px solid #ddd9cb;
+}
+
+.card-figure span {
+  flex: 1;
+  align-self: center;
+  padding-left: 14px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.card-figure span:first-child {
+  flex: none;
+  padding: 8px 14px 8px 0;
+  border-right: 1px solid #ddd9cb;
+  font-size: 16px;
+}
+
+.card-figure b {
+  font-size: 68px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.cards p {
+  margin-top: auto;
+  font-size: 15px;
+}
+
+.split {
+  border-top: 1px solid var(--line);
+}
+
+.split h3 {
+  margin: 56px 0 14px;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.split .legend {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--cream);
+}
+
+.split .legend span:not(:has(i)) {
+  color: var(--grey);
+}
+
+.does {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 60px;
+  padding-top: 80px;
+  background: var(--pale-violet);
+  color: var(--ground);
+}
+
+.does > div {
+  flex: 1 1 340px;
+}
+
+.does .heading {
+  margin-bottom: 16px;
+}
+
+.does ul {
+  flex: 2 1 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid rgb(11 9 13 / 25%);
+}
+
+.does li {
+  padding: 22px 0;
+  border-top: 1px solid rgb(11 9 13 / 25%);
+  font-size: 17px;
+  line-height: 1.4;
+  color: #3f3a52;
+}
+
+.does b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ground);
+}
+
+footer {
+  padding: 72px 32px 0;
+}
+
+footer .between {
+  align-items: flex-end;
+}
+
+/* The wordmark is filled with a dot pattern by clipping a dotted background to the text. */
+.wordmark {
+  overflow: hidden;
+  padding: 16px 0 28px;
+  font-size: clamp(110px, 32vw, 440px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  text-align: center;
+  color: transparent;
+  background-image: radial-gradient(circle, var(--cream) 2.6px, transparent 3px);
+  background-size: 9px 9px;
+  -webkit-background-clip: text;
+  background-clip: text;
+}

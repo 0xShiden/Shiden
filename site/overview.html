@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overview · Shiden</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/overview.ts"></script>
+  </head>
+  <body>
+    <header id="header"></header>
+    <main>
+      <div class="head">
+        <div>
+          <h1 class="title">Trading value, kept by the protocol</h1>
+          <p class="lede">
+            Shiden owns the liquidity its token trades in. Burning tokens mints an NFT, the only
+            claim on protocol income.
+          </p>
+        </div>
+        <a class="button primary" href="mint.html">Mint an NFT</a>
+      </div>
+
+      <div class="row">
+        <div class="stack">
+          <span class="label">Total supply</span>
+          <span class="figure number" id="supply">–</span>
+          <span class="small"><span id="destroyed">–</span> destroyed. No minting, ever.</span>
+        </div>
+        <div class="stack">
+          <span class="label">Bond inventory</span>
+          <span class="figure number" id="inventory">–</span>
+          <span class="small">SHIDEN available to sell as bonds</span>
+        </div>
+        <div class="stack">
+          <span class="label">Weight ever minted</span>
+          <span class="figure number" id="weight-minted">–</span>
+          <span class="small">Can never exceed 179.13M</span>
+        </div>
+        <div class="stack">
+          <span class="label">Staked weight</span>
+          <span class="figure number" id="weight-staked">–</span>
+          <span class="small">Only staked NFTs earn</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <section class="wide stack">
+          <div class="between">
+            <h2>Reward stream</h2>
+            <span class="pill" id="stream-state">–</span>
+          </div>
+          <p>
+            <span class="figure large number" id="stream-left">–</span>
+            KNTQ still to be paid to stakers
+          </p>
+          <div class="dots" id="stream-dots" aria-hidden="true"></div>
+          <p class="small dim loaded-only" id="stream-ends">–</p>
+          <p class="dim">
+            Rewards are paid out evenly, over at most 7 days from the latest deposit. The stream
+            pauses while less than 1,000,000 weight is staked, so nothing is stranded.
+          </p>
+          <div class="facts">
+            <div>
+              <button class="button outline" id="collect">Collect pool fees</button>
+              <span class="small dim" style="font-weight: 400; text-align: left">
+                Anyone can collect the launch pool's trading fees. They are split in the same
+                transaction.
+              </span>
+            </div>
+          </div>
+        </section>
+        <section class="narrow stack">
+          <h2>Redemption pool</h2>
+          <p>
+            <span class="figure large number" id="pool">–</span><br />
+            <span class="dim">KNTQ available to buy NFTs</span>
+          </p>
+          <div class="facts">
+            <div><span class="dim">Pays per weight</span><span id="pool-price">–</span></div>
+          </div>
+          <p class="small dim">
+            The pool bids only with the KNTQ it holds. There is no guaranteed price, and a redeemed
+            NFT is destroyed.
+          </p>
+          <a href="redeem.html">Sell an NFT to the pool</a>
+        </section>
+      </div>
+
+      <div class="row">
+        <section class="wide stack">
+          <h2>Where revenue goes</h2>
+          <strong>Trading fees in KNTQ</strong>
+          <div class="dots fine" id="fee-dots" aria-hidden="true"></div>
+          <strong>Strategy income</strong>
+          <div class="dots fine" id="strategy-dots" aria-hidden="true"></div>
+          <p class="legend">
+            <span><i style="background: var(--cream)"></i>NFT stakers 64.8% / 90%</span>
+            <span><i style="background: var(--lilac)"></i>Redemption pool 7.2% / 10%</span>
+            <span><i style="background: var(--grey)"></i>Team 9% / 0%</span>
+            <span><i style="background: var(--dark-grey)"></i>Buyback 9% / 0%</span>
+            <span><i style="background: var(--violet)"></i>Bond rebates 5% / 0%</span>
+            <span><i style="background: var(--deep-violet)"></i>Float 5% / 0%</span>
+          </p>
+          <p class="small dim">
+            Assets raised by bonds stay in the treasury as principal. Only the income they earn is
+            distributed.
+          </p>
+        </section>
+        <section class="narrow stack">
+          <h2>Mint cost now</h2>
+          <p>
+            <span class="figure large number" id="mint-cost">–</span><br />
+            <span class="dim">SHIDEN per weight</span>
+          </p>
+          <p class="small dim">
+            Starts at 1 and rises with every mint, reaching 2 once 50M weight has been minted.
+            Redemptions never make it cheaper.
+          </p>
+          <div class="facts">
+            <div>
+              <span class="dim">Every burn and buyback</span>
+              <span>50% destroyed, 50% to bonds</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <p class="status" id="status" role="status"></p>
+  </body>
+</html>

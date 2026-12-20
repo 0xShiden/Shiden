@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My NFTs · Shiden</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/nfts.ts"></script>
+  </head>
+  <body>
+    <header id="header"></header>
+    <main class="compact">
+      <div class="head">
+        <div class="headline">
+          <h1 class="title">My NFTs</h1>
+          <p class="lede">Staking happens in place: no lockup, no cooldown.</p>
+        </div>
+        <a class="button outline" href="mint.html">Mint another</a>
+      </div>
+
+      <section class="row" id="connect-prompt" hidden>
+        <div class="stack">
+          <h2>Connect a wallet to see your NFTs</h2>
+          <p class="lede">
+            Shiden reads your NFTs, their weight and what they have earned straight from the chain.
+            Connecting only shares your address. Nothing is spent until you approve a transaction in
+            your wallet.
+          </p>
+        </div>
+      </section>
+
+      <div id="connected" hidden>
+        <div class="flow">
+          <section>
+            <span class="dim">Your weight</span>
+            <span class="figure large number" id="weight">–</span>
+            <span class="small dim" id="count">–</span>
+          </section>
+          <section class="flow-split" aria-label="Your share of all staked weight">
+            <span class="small"
+              ><strong id="staked">–</strong> <span class="dim">staked and earning</span></span
+            >
+            <div class="dots grid" id="share-dots" aria-hidden="true"></div>
+            <span class="small dim" id="share">–</span>
+          </section>
+          <section class="receipt">
+            <span class="dim">Earned, not yet claimed</span>
+            <span><span class="figure large number" id="earned">–</span> KNTQ</span>
+            <span class="dim">Claimed one NFT at a time</span>
+          </section>
+        </div>
+
+        <div class="cards" id="rows"></div>
+        <p class="dim" id="empty" style="margin-top: 20px" hidden>
+          You have no NFTs yet. Mint one to start.
+        </p>
+
+        <div class="row">
+          <section class="wide stack">
+            <h2>Merge two NFTs</h2>
+            <p class="small dim">
+              Weights add exactly, with no bonus. Both NFTs must be unstaked first, and a merged NFT
+              can never be split.
+            </p>
+            <div class="between" style="justify-content: flex-start; align-items: flex-end">
+              <label class="stack small"
+                >Keep this one
+                <select id="kept"></select
+              ></label>
+              <label class="stack small"
+                >Absorb and destroy this one
+                <select id="burned"></select
+              ></label>
+              <button class="button outline" id="merge">Merge</button>
+            </div>
+            <p class="small" id="merge-result"></p>
+          </section>
+          <section class="narrow stack small">
+            <h2>Good to know</h2>
+            <p>
+              <strong>Transferring unstakes.</strong>
+              <span class="dim">
+                If you send or sell an NFT, it stops earning for you. Rewards earned up to that
+                moment stay yours to claim.
+              </span>
+            </p>
+            <p>
+              <strong>Weight never fades.</strong>
+              <span class="dim">An NFT keeps its weight for as long as it exists.</span>
+            </p>
+            <p>
+              <strong>Pool pays now</strong>
+              <span class="dim">
+                is what the redemption pool would pay this minute. It moves as the pool fills and as
+                new weight is minted.
+              </span>
+            </p>
+            <a href="redeem.html">Sell an NFT to the pool</a>
+          </section>
+        </div>
+      </div>
+    </main>
+    <p class="status" id="status" role="status"></p>
+  </body>
+</html>

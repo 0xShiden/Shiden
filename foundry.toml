@@ -1,0 +1,50 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/",
+    "@uniswap/v4-core/=lib/v4-periphery/lib/v4-core/",
+    "@uniswap/v4-periphery/=lib/v4-periphery/",
+    "permit2/=lib/v4-periphery/lib/permit2/",
+    "solmate/=lib/v4-periphery/lib/v4-core/lib/solmate/",
+    # Uniswap's VolatilePair hook builds against the exact libraries its repo pins.
+    "lib/v4-hooks-public/:@uniswap/v4-core/=lib/v4-hooks-public/lib/v4-core/",
+    "lib/v4-hooks-public/:@uniswap/v4-periphery/=lib/v4-hooks-public/lib/v4-periphery/",
+    "lib/v4-hooks-public/:@uniswap/blocknumberish/=lib/v4-hooks-public/lib/blocknumberish/",
+    "lib/v4-hooks-public/:@openzeppelin/contracts/=lib/v4-hooks-public/lib/openzeppelin-contracts/contracts/",
+    "lib/v4-hooks-public/:@openzeppelin/contracts-upgradeable/=lib/v4-hooks-public/lib/openzeppelin-contracts-upgradeable/contracts/",
+    "lib/v4-hooks-public/:solady/=lib/v4-hooks-public/lib/solady/src/",
+]
+evm_version = "osaka"
+optimizer = true
+optimizer_runs = 10_000
+via_ir = false
+# Uniswap's own contracts only compile with via-IR. Tests deploy them as Uniswap does, while
+# our contracts stay on the default profile with via-IR off.
+# The VolatilePair hook builds with its repo's own settings, so the bytecode matches what was audited.
+additional_compiler_profiles = [
+    { name = "uniswap", via_ir = true, optimizer_runs = 500 },
+    { name = "volatile-pair", via_ir = false, optimizer_runs = 44444444, evm_version = "cancun", bytecode_hash = "None" },
+]
+compilation_restrictions = [
+    { paths = "lib/v4-periphery/src/PositionManager.sol", via_ir = true },
+    { paths = "lib/v4-periphery/src/PositionDescriptor.sol", via_ir = true },
+    { paths = "test/utils/UniswapArtifacts.sol", via_ir = true },
+    { paths = "test/utils/VolatilePairHookArtifact.sol", optimizer_runs = 44444444, evm_version = "cancun", bytecode_hash = "None" },
+]
+
+[fmt]
+line_length = 100
+
+[fuzz]
+runs = 10_000
+
+[invariant]
+runs = 500
+depth = 100
+fail_on_revert = false
+
+[rpc_endpoints]
+elysium = "https://rpc.elysium.kinetiq.xyz"

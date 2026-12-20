@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mint · Shiden</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/mint.ts"></script>
+  </head>
+  <body>
+    <header id="header"></header>
+    <main class="compact">
+      <div class="headline">
+        <h1 class="title">Burn SHIDEN, mint an NFT</h1>
+        <p class="lede">Staked weight earns a share of protocol income, paid in KNTQ.</p>
+      </div>
+
+      <div class="flow">
+        <section>
+          <label class="dim" for="amount">You burn</label>
+          <div class="bigfield">
+            <input id="amount" inputmode="decimal" autocomplete="off" value="1,000" />
+            <span class="dim">SHIDEN</span>
+          </div>
+          <div class="between" style="align-items: center">
+            <span class="small dim">Balance <span id="balance">–</span> SHIDEN</span>
+            <button class="button" id="max">Max</button>
+          </div>
+          <p class="problem" id="problem" role="alert" hidden></p>
+        </section>
+
+        <section class="flow-split" aria-label="What happens to your SHIDEN">
+          <span class="small"
+            ><strong id="destroyed">–</strong> <span class="dim">destroyed for good</span></span
+          >
+          <div class="dotfield halves" aria-hidden="true"></div>
+          <span class="small"
+            ><strong id="recycled">–</strong> <span class="dim">back to bond inventory</span></span
+          >
+        </section>
+
+        <section class="receipt">
+          <span class="dim">You receive</span>
+          <span class="figure large number" id="weight">–</span>
+          <span class="dim">weight, in one new NFT</span>
+          <div class="facts">
+            <div><span class="dim">Multiplier</span><span id="multiplier">–</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack" style="margin-top: 20px">
+        <div class="between">
+          <strong>Size sets the multiplier</strong>
+          <span class="small dim">Never chance. One mint, one tier.</span>
+        </div>
+        <div class="choices ladder" id="tiers"></div>
+      </div>
+
+      <div class="actions">
+        <p class="warning">
+          <strong>This cannot be undone.</strong> An NFT can never be turned back into tokens.
+        </p>
+        <span class="small" style="text-align: right">
+          <span class="dim" style="display: block">Mint cost per weight</span>
+          <strong class="number" id="cost">–</strong>
+        </span>
+        <button class="button primary wide" id="mint">Burn and mint</button>
+      </div>
+      <p class="small dim" style="margin-top: 12px">
+        Two wallet steps the first time: approve SHIDEN, then mint. The NFT arrives unstaked. Stake
+        it from My NFTs to start earning.
+      </p>
+    </main>
+    <p class="status" id="status" role="status"></p>
+  </body>
+</html>

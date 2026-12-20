@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shiden: a decentralized financial engine</title>
+    <meta
+      name="description"
+      content="Shiden raises capital through bonds, puts it to work in on-chain strategies, and pays what it earns to the holders who stake."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/landing.css" />
+    <script type="module" src="/src/landing.ts"></script>
+  </head>
+  <body>
+    <section class="hero">
+      <svg
+        id="field"
+        aria-hidden="true"
+        viewBox="0 0 1360 900"
+        preserveAspectRatio="xMidYMid slice"
+      ></svg>
+      <header class="landing-header">
+        <a class="logo" id="logo" href="index.html">Shiden</a>
+        <nav>
+          <a href="#how">How it works</a>
+          <a href="#split">The split</a>
+          <a href="#does">What Shiden does</a>
+          <a href="docs.html">Docs</a>
+        </nav>
+        <a class="button primary" href="overview.html">Open app</a>
+      </header>
+      <div class="hero-body">
+        <h1>A decentralized financial engine.</h1>
+        <div class="between">
+          <p class="hero-lede">
+            Shiden raises capital through bonds, puts it to work in on-chain strategies, and pays
+            what it earns to the holders who stake.
+          </p>
+          <p class="caption" lang="ja">
+            <span>紫電一閃</span>　Shiden issen, a single flash of violet lightning
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement">
+      <p>
+        Capital comes in and stays in. Bonds fill the treasury, strategies put it to work, and every
+        payout comes from what the treasury earns, never from what it holds.
+      </p>
+    </section>
+
+    <section id="how" class="paper">
+      <h2 class="heading">One engine, four parts.</h2>
+      <ol class="cards">
+        <li>
+          <h3>The treasury holds the capital</h3>
+          <div class="card-figure">
+            <span><b>100</b>%</span>
+            <span>of bonded assets are kept as principal</span>
+          </div>
+          <p>
+            It holds every asset raised by bonds and the locked launch liquidity. Principal is never
+            paid out.
+          </p>
+        </li>
+        <li>
+          <h3>Strategies put it to work</h3>
+          <div class="card-figure">
+            <span><b>90</b>%</span>
+            <span>of strategy income goes to staked NFTs</span>
+          </div>
+          <p>
+            Principal is deployed only into approved strategies. The rest of the income funds the
+            redemption pool.
+          </p>
+        </li>
+        <li>
+          <h3>Bonds bring capital in</h3>
+          <div class="card-figure">
+            <span><b>5</b>days</span>
+            <span>for a bond to vest, evenly</span>
+          </div>
+          <p>
+            SHIDEN is sold from inventory for outside assets such as KNTQ and HYPE, at a price set
+            by demand.
+          </p>
+        </li>
+        <li>
+          <h3>Burning mints the claim</h3>
+          <div class="card-figure">
+            <span><b>50</b>%</span>
+            <span>of every burn is destroyed for good</span>
+          </div>
+          <p>
+            Burn SHIDEN to mint an NFT, the only claim on income. The other half goes back to
+            inventory to be bonded again.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="split" class="split">
+      <div class="head">
+        <h2 class="heading">Where the income goes.</h2>
+        <p class="lede">
+          Each dot is about one percent. Assets raised by bonds stay in the treasury as principal;
+          only what they earn is shared out.
+        </p>
+      </div>
+      <h3>Strategy income</h3>
+      <div class="dots" id="strategy-dots" aria-hidden="true"></div>
+      <p class="legend">
+        <span><i style="background: var(--cream)"></i>90% to NFTs that are staked</span>
+        <span><i style="background: var(--lilac)"></i>10% to the redemption pool</span>
+        <span>Nothing to the team</span>
+      </p>
+      <h3>Trading fees from the launch pool</h3>
+      <div class="dots" id="fee-dots" aria-hidden="true"></div>
+      <p class="legend">
+        <span><i style="background: var(--cream)"></i>64.8% to NFTs that are staked</span>
+        <span><i style="background: var(--lilac)"></i>7.2% to the redemption pool</span>
+        <span><i style="background: var(--grey)"></i>9% to the team</span>
+        <span><i style="background: var(--dark-grey)"></i>9% to buybacks</span>
+        <span><i style="background: var(--violet)"></i>5% to bond rebates</span>
+        <span><i style="background: var(--deep-violet)"></i>5% to the float</span>
+      </p>
+    </section>
+
+    <section id="does" class="does">
+      <div>
+        <h2 class="heading">What Shiden does.</h2>
+        <p>The rules the engine runs by.</p>
+      </div>
+      <ul>
+        <li>
+          <b>Keeps its principal.</b>
+          Bonded assets are never distributed. Only the fees and rewards they earn are paid out.
+        </li>
+        <li>
+          <b>Uses approved strategies only.</b>
+          Treasury assets can move between the treasury and approved strategies, and nowhere else.
+        </li>
+        <li>
+          <b>Takes no team cut of strategy income.</b>
+          All of it goes to staked NFTs and the redemption pool.
+        </li>
+        <li>
+          <b>Owns its market.</b>
+          The launch liquidity is locked for good, and its trading fees feed the same engine.
+        </li>
+        <li>
+          <b>Shrinks its supply.</b>
+          Half of every burn and buyback is destroyed, and no new tokens can ever be made.
+        </li>
+        <li>
+          <b>Leaves you in control.</b>
+          A staked NFT stays in your wallet, with no lockup and no cooldown.
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <div class="between">
+        <p class="label">Nothing here is an offer or financial advice.</p>
+        <a class="button primary" href="overview.html">Open app</a>
+      </div>
+      <div class="wordmark" aria-hidden="true">Shiden</div>
+    </footer>
+  </body>
+</html>

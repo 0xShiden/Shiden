@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentation · Shiden</title>
+    <meta name="description" content="How the Shiden financial engine works, part by part." />
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/docs.ts"></script>
+  </head>
+  <body>
+    <header class="landing-header">
+      <a class="logo" id="logo" href="index.html">Shiden</a>
+      <nav>
+        <a href="docs.html" aria-current="page">Docs</a>
+      </nav>
+      <a class="button primary" href="overview.html">Open app</a>
+    </header>
+
+    <main class="docs">
+      <nav class="contents" aria-label="Contents">
+        <a href="#engine">The engine</a>
+        <a href="#token">Token</a>
+        <a href="#bonds">Bonds</a>
+        <a href="#treasury">Treasury and strategies</a>
+        <a href="#nfts">NFTs</a>
+        <a href="#rewards">Staking and rewards</a>
+        <a href="#redemption">Redemption pool</a>
+        <a href="#revenue">Where revenue goes</a>
+        <a href="#pool">Launch pool and fees</a>
+        <a href="#control">Who controls what</a>
+        <a href="#know">Things to know</a>
+        <a href="#addresses">Addresses</a>
+      </nav>
+
+      <article>
+        <h1 class="title">Documentation</h1>
+        <p class="lede">
+          How the Shiden financial engine works, part by part. This page follows draft 0.4 of the
+          protocol specification, dated 18 December 2026. The contracts are not deployed yet, and
+          details may change before launch.
+        </p>
+
+        <section id="engine">
+          <h2>The engine</h2>
+          <p>
+            Shiden is a decentralized financial engine on Elysium. It raises capital, puts that
+            capital to work, and pays what it earns to the holders who stake.
+          </p>
+          <ol>
+            <li>
+              <b>Bonds bring capital in.</b> The protocol sells SHIDEN from its inventory for
+              outside assets such as KNTQ and HYPE.
+            </li>
+            <li>
+              <b>The treasury keeps it.</b> Everything raised by bonds is principal. It is held and
+              deployed, and it is never paid out.
+            </li>
+            <li>
+              <b>Strategies earn on it.</b> The treasury deploys principal into approved on-chain
+              strategies. Only the income they pay is distributed.
+            </li>
+            <li>
+              <b>The protocol owns its market.</b> The liquidity SHIDEN trades in belongs to the
+              treasury and is locked for good, so trading fees are protocol income too.
+            </li>
+            <li>
+              <b>NFTs are the claim.</b> Burning SHIDEN mints an NFT. Staked NFTs share the income,
+              in proportion to their weight.
+            </li>
+            <li>
+              <b>Supply only shrinks.</b> Half of every burn and buyback is destroyed. The other
+              half returns to inventory, where it funds the next bonds.
+            </li>
+          </ol>
+        </section>
+
+        <section id="token">
+          <h2>Token</h2>
+          <p>
+            100,000,000 SHIDEN are created once, when the token is deployed. No function can create
+            more. The token has no owner, no pause, no blacklist and no transfer tax. Its address is
+            under <a href="#addresses">Addresses</a>.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Allocation</th>
+                <th>SHIDEN</th>
+              </tr>
+              <tr>
+                <td>Launch liquidity, owned by the treasury</td>
+                <td>50,000,000</td>
+              </tr>
+              <tr>
+                <td>Opening bond inventory</td>
+                <td>30,000,000</td>
+              </tr>
+              <tr>
+                <td>Team, locked on-chain (lock terms not yet set)</td>
+                <td>20,000,000</td>
+              </tr>
+            </table>
+          </div>
+        </section>
+
+        <section id="bonds">
+          <h2>Bonds</h2>
+          <p>
+            A bond buys SHIDEN straight from the protocol's inventory. You pay with an outside
+            asset, and your SHIDEN unlocks evenly over 5 days. Bonds never create new tokens.
+          </p>
+          <h3>Price</h3>
+          <p>
+            Each market runs a continuous auction. Every purchase raises the price, and time without
+            purchases lowers it in a straight line.
+          </p>
+          <pre class="formula">price = round start price × debt ÷ capacity</pre>
+          <p>
+            Debt starts each round equal to the round's capacity. Each purchase adds the SHIDEN it
+            buys. Time removes one capacity per 5 days, and debt never falls below half of capacity,
+            so the price never falls below half of the round's start price.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>What happens in a round</th>
+                <th>Price against the round's start</th>
+              </tr>
+              <tr>
+                <td>Round opens</td>
+                <td>100%</td>
+              </tr>
+              <tr>
+                <td>A purchase of 10% of capacity, at the open</td>
+                <td>110%</td>
+              </tr>
+              <tr>
+                <td>No buyers for 12 hours</td>
+                <td>90%</td>
+              </tr>
+              <tr>
+                <td>No buyers for 24 hours</td>
+                <td>80%</td>
+              </tr>
+              <tr>
+                <td>No buyers for 2.5 days or more</td>
+                <td>50%, the floor</td>
+              </tr>
+            </table>
+          </div>
+          <h3>Rounds</h3>
+          <ul>
+            <li>A round lasts 5 days and sells at most its capacity.</li>
+            <li>One purchase can be at most 10% of the round's capacity.</li>
+            <li>
+              After a round ends, the next purchase starts a new round at the price it pays. Nobody
+              has to trigger it.
+            </li>
+            <li>Unsold tokens stay in inventory.</li>
+          </ul>
+          <h3>Buying</h3>
+          <ul>
+            <li>
+              You set the highest price you accept. If someone buys first and the price passes your
+              limit, your purchase is cancelled.
+            </li>
+            <li>Payment goes straight from you to the treasury, and rounds up by at most 1 wei.</li>
+            <li>
+              Each bond is claimed separately. You can claim whatever has unlocked at any time.
+            </li>
+            <li>
+              The first markets take KNTQ and HYPE. Bonds accept standard tokens only, so the app
+              wraps HYPE into WHYPE for you as part of the purchase.
+            </li>
+          </ul>
+          <h3>KNTQ rebate</h3>
+          <p>
+            Part of the pool's trading fees goes back to bond buyers. Every purchase, in any market,
+            earns a rebate in KNTQ from a shared pot. It unlocks with the bond and is paid when you
+            claim.
+          </p>
+          <pre class="formula">rebate = rebate pot × SHIDEN bought ÷ round capacity</pre>
+          <p><a href="bonds.html">Open the bond markets</a></p>
+        </section>
+
+        <section id="treasury">
+          <h2>Treasury and strategies</h2>
+          <p>
+            The treasury holds the launch liquidity and every asset raised by bonds. Its job is to
+            earn on that capital without ever giving it away.
+          </p>
+          <ul>
+            <li>
+              <b>Principal stays.</b> Bonded assets are principal. They can move only between the
+              treasury and approved strategies.
+            </li>
+            <li>
+              <b>Approved strategies only.</b> A new strategy goes live 24 hours after it is
+              approved, so anyone has a day to react. A strategy can be removed at once.
+            </li>
+            <li>
+              <b>Income is what a strategy pays out.</b> Only fees and rewards count as income. A
+              position's own value is never counted or distributed, so price swings cannot create or
+              block a payout.
+            </li>
+            <li>
+              <b>Income is paid in KNTQ.</b> Strategy income is swapped to KNTQ, each swap with a
+              minimum output, and the proceeds can only return to the treasury to be split.
+            </li>
+            <li><b>No borrowing at launch.</b></li>
+          </ul>
+        </section>
+
+        <section id="nfts">
+          <h2>NFTs</h2>
+          <p>
+            Burning SHIDEN mints an NFT with a fixed weight. Half of the burn is destroyed and half
+            goes to bond inventory. The NFT is the only claim on protocol income, and it can never
+            be turned back into tokens.
+          </p>
+          <h3>Mint price</h3>
+          <p>
+            The cost of weight rises with every mint. It starts at 1 SHIDEN per weight and reaches 2
+            once 50,000,000 weight has been minted. Large mints are priced along the curve, not at
+            the starting cost.
+          </p>
+          <pre class="formula">cost per weight = 1 + weight ever minted ÷ 50,000,000</pre>
+          <pre class="formula">weight = SHIDEN burned × rarity multiplier ÷ cost per weight</pre>
+          <p>
+            The price uses weight ever minted, so it never falls. Total weight can never exceed
+            179.13 million, however the supply is burned.
+          </p>
+          <h3>Rarity</h3>
+          <p>
+            Rarity depends on the size of the mint, never on chance. The smallest mint is 1,000.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Rarity</th>
+                <th>SHIDEN burned in one mint</th>
+                <th>Multiplier</th>
+              </tr>
+              <tr>
+                <td>Common</td>
+                <td>1,000 or more</td>
+                <td>1.00×</td>
+              </tr>
+              <tr>
+                <td>Rare</td>
+                <td>10,000 or more</td>
+                <td>1.25×</td>
+              </tr>
+              <tr>
+                <td>Epic</td>
+                <td>100,000 or more</td>
+                <td>1.75×</td>
+              </tr>
+              <tr>
+                <td>Legendary</td>
+                <td>1,000,000 or more</td>
+                <td>2.50×</td>
+              </tr>
+            </table>
+          </div>
+          <h3>Owning one</h3>
+          <ul>
+            <li>Weight never fades.</li>
+            <li>NFTs can be transferred and sold.</li>
+            <li>
+              Two NFTs you own can be merged. The first keeps its number and gains the second's
+              weight exactly. Both must be unstaked first. NFTs cannot be split.
+            </li>
+            <li>You can destroy your own NFT.</li>
+          </ul>
+          <p><a href="mint.html">Mint an NFT</a></p>
+        </section>
+
+        <section id="rewards">
+          <h2>Staking and rewards</h2>
+          <p>
+            Only staked NFTs earn. Each one earns in proportion to its weight, and rewards are paid
+            in KNTQ.
+          </p>
+          <ul>
+            <li>
+              <b>Staking happens in place.</b> The NFT stays in your wallet. There is no lockup and
+              no cooldown.
+            </li>
+            <li>
+              <b>Rewards arrive as a stream.</b> Rewards are paid out evenly over time. A deposit
+              into an empty stream is paid over 7 days. A deposit into a running stream moves the
+              end date in proportion to its size, never past 7 days from then.
+            </li>
+            <li>
+              <b>The stream can pause.</b> It pauses while less than 1,000,000 weight is staked and
+              resumes once more is, so no rewards are stranded.
+            </li>
+            <li>
+              <b>You earn only from when you stake.</b> A new staker cannot claim income from before
+              they staked.
+            </li>
+            <li>
+              <b>A transfer unstakes the NFT.</b> Rewards earned so far stay with the seller, who
+              can still claim them. The buyer stakes again to earn.
+            </li>
+            <li>
+              <b>Rewards depend on revenue.</b> They come from trading fees and strategy income, so
+              they change with both. No rate is fixed or promised.
+            </li>
+          </ul>
+          <p><a href="nfts.html">See your NFTs</a></p>
+        </section>
+
+        <section id="redemption">
+          <h2>Redemption pool</h2>
+          <p>
+            You can sell an NFT to the protocol for KNTQ. The pool pays from the KNTQ it holds, and
+            the NFT is destroyed.
+          </p>
+          <pre class="formula">payout = pool KNTQ × NFT weight ÷ total weight</pre>
+          <ul>
+            <li>
+              Total weight is all weight ever minted, staked or not, less the weight the pool has
+              already redeemed.
+            </li>
+            <li>
+              The price per weight rises as the pool fills and falls as new weight is minted. It
+              uses no market price, so it cannot be manipulated.
+            </li>
+            <li>
+              A sale shrinks the pool and the total weight by the same share, so the price for
+              everyone else is unchanged.
+            </li>
+            <li>
+              You set a minimum payout, in case a mint lowers the price before your sale lands.
+            </li>
+            <li>Rewards the NFT has earned are credited to you before it is destroyed.</li>
+            <li>
+              The pool bids only with what it holds, so the price is whatever the formula gives at
+              that moment.
+            </li>
+          </ul>
+          <p>
+            Example: the pool holds 50,000 KNTQ and total weight is 10,000,000, so the price is
+            0.005 KNTQ per weight. An NFT with 100,000 weight sells for 500 KNTQ. The pool then
+            holds 49,500 KNTQ against 9,900,000 weight, still 0.005 per weight.
+          </p>
+          <p><a href="redeem.html">Sell an NFT to the pool</a></p>
+        </section>
+
+        <section id="revenue">
+          <h2>Where revenue goes</h2>
+          <p>
+            The protocol has two sources of income. Each is split in the same transaction that
+            collects it.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Share</th>
+                <th>Trading fees in KNTQ</th>
+                <th>Strategy income</th>
+              </tr>
+              <tr>
+                <td>NFT stakers</td>
+                <td>64.8%</td>
+                <td>90%</td>
+              </tr>
+              <tr>
+                <td>Redemption pool</td>
+                <td>7.2%</td>
+                <td>10%</td>
+              </tr>
+              <tr>
+                <td>Team</td>
+                <td>9%</td>
+                <td>0%</td>
+              </tr>
+              <tr>
+                <td>Buyback</td>
+                <td>9%</td>
+                <td>0%</td>
+              </tr>
+              <tr>
+                <td>Bond rebates</td>
+                <td>5%</td>
+                <td>0%</td>
+              </tr>
+              <tr>
+                <td>Float</td>
+                <td>5%</td>
+                <td>0%</td>
+              </tr>
+            </table>
+          </div>
+          <ul>
+            <li>
+              <b>Trading fees paid in SHIDEN:</b> 10% goes to the float, 45% is destroyed and 45%
+              goes to bond inventory.
+            </li>
+            <li>
+              <b>Buybacks:</b> the buyback share buys SHIDEN in the launch pool. Half of what it
+              buys is destroyed and half goes to bond inventory. One buyback can move the pool price
+              by at most 2%.
+            </li>
+            <li>
+              <b>Float:</b> a stock of SHIDEN and KNTQ that a market-maker contract places in the
+              launch pool as extra liquidity. It earns the same fees as the launch position.
+            </li>
+            <li>
+              <b>Anyone can collect.</b> Collecting the launch pool's fees is open to everyone, and
+              the split happens in that call.
+            </li>
+          </ul>
+        </section>
+
+        <section id="pool">
+          <h2>Launch pool and fees</h2>
+          <p>
+            SHIDEN trades against KNTQ in a Uniswap v4 pool. The treasury owns the launch position,
+            and no function can remove its liquidity. Only its fees can be collected.
+          </p>
+          <ul>
+            <li>
+              <b>One-sided launch.</b> The position starts with SHIDEN only and covers every price
+              from the launch price upward.
+            </li>
+            <li>
+              <b>Fee engine.</b> The pool uses Uniswap Labs' VolatilePair hook, unchanged. It sets
+              separate buy and sell fees from the pool's own price, with no outside price feed.
+            </li>
+            <li>
+              <b>Launch fees.</b> 1% to buy and 1% to sell at rest. After a price move the fees
+              lean, one side up to 2% and the other down to 0%. A trade chasing a move inside the
+              same block pays up to 1% more. With these settings no fee exceeds 3%.
+            </li>
+            <li>
+              <b>Audit of the hook.</b> OpenZeppelin audited Uniswap's hook code in October 2026,
+              and one setting was added to it after that audit. That audit covers Uniswap's hook
+              only, not Shiden's own contracts.
+            </li>
+          </ul>
+        </section>
+
+        <section id="control">
+          <h2>Who controls what</h2>
+          <p>
+            A team multisig, a Safe, holds the protocol's few controls. It may start with one signer
+            and add more at the same address.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>The multisig can</th>
+                <th>Limit</th>
+              </tr>
+              <tr>
+                <td>Open and close bond markets, with each one's capacity and opening price</td>
+                <td>Closing never touches tokens owed to buyers. Inventory cannot be withdrawn.</td>
+              </tr>
+              <tr>
+                <td>Approve and remove strategies</td>
+                <td>A new strategy waits 24 hours. Removal is immediate.</td>
+              </tr>
+              <tr>
+                <td>Move principal and swap income</td>
+                <td>Only between the treasury and approved strategies, and nowhere else.</td>
+              </tr>
+              <tr>
+                <td>Tune the pool's fees</td>
+                <td>At any time, within the limits built into Uniswap's code.</td>
+              </tr>
+              <tr>
+                <td>Name the buyback operator</td>
+                <td>The operator chooses timing and size only. The KNTQ can only buy SHIDEN.</td>
+              </tr>
+              <tr>
+                <td>Approve a market maker for the float</td>
+                <td>It becomes active 24 hours later.</td>
+              </tr>
+            </table>
+          </div>
+          <p>
+            Fixed in code, for everyone: the token supply, the launch position, the mint curve, the
+            revenue split and the hook, which is not upgradeable.
+          </p>
+        </section>
+
+        <section id="know">
+          <h2>Things to know</h2>
+          <ul>
+            <li>
+              <b>Income varies.</b> Rewards follow trading volume and strategy income. Past rewards
+              say nothing certain about future ones.
+            </li>
+            <li>
+              <b>New weight shares income at once.</b> A new NFT earns from the moment it is staked,
+              while the capital its burn helps raise earns later. Early mints therefore dilute
+              existing stakers. The rising mint cost and the redemption pool work against this.
+            </li>
+            <li>
+              <b>NFT prices are set by the market.</b> The redemption pool pays its formula price
+              from the KNTQ it holds, which can be more or less than an NFT cost to mint.
+            </li>
+            <li>
+              <b>The hook cannot be changed after launch.</b> A pool cannot change its hook and the
+              launch position cannot move, so a fault in the hook could not be fixed.
+            </li>
+            <li>
+              <b>Fee settings can change.</b> The 3% ceiling holds for the launch settings. The
+              multisig can change them without delay, and Uniswap's code allows much higher fees.
+            </li>
+            <li>
+              <b>KNTQ and WHYPE are upgradeable by their issuers.</b> The protocol assumes both keep
+              transferring exactly. A bond claim pays SHIDEN and KNTQ together, so a broken KNTQ
+              transfer would stop bond claims too.
+            </li>
+            <li>
+              <b>Income from HYPE strategies may wait.</b> It can be split only once a swap route
+              from WHYPE to KNTQ exists. Until then it stays in the treasury.
+            </li>
+            <li>
+              <b>This is a draft.</b> Shiden's contracts are not deployed, and nothing on this page
+              is an offer or financial advice.
+            </li>
+          </ul>
+        </section>
+
+        <section id="addresses">
+          <h2>Addresses</h2>
+          <p>On Elysium, chain id 99901.</p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Token</th>
+                <th>Address</th>
+              </tr>
+              <tr>
+                <td>SHIDEN</td>
+                <td class="number">0x987faC0c0cf9360C0E9eB8701f3FfCe815f61D6a</td>
+              </tr>
+              <tr>
+                <td>KNTQ</td>
+                <td class="number">0xe45a355d9e9cAd2aD85F2d03E3eE3102A036acF0</td>
+              </tr>
+              <tr>
+                <td>WHYPE</td>
+                <td class="number">0xbA876237B0F021A6c6D852d6c26E107997cC5E81</td>
+              </tr>
+            </table>
+          </div>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>

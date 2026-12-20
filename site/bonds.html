@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bonds · Shiden</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/bonds.ts"></script>
+  </head>
+  <body>
+    <header id="header"></header>
+    <main class="compact">
+      <div class="headline">
+        <h1 class="title">Bonds</h1>
+        <p class="lede">
+          Buy SHIDEN straight from the protocol's inventory. Demand sets the price, and your tokens
+          vest evenly over 5 days.
+        </p>
+      </div>
+
+      <div class="stack" style="margin-top: 8px">
+        <strong>Pay with</strong>
+        <div class="choices" id="markets"></div>
+        <p class="dim" id="no-markets" hidden>No bond market is open right now.</p>
+        <p class="dim unloaded-only">Markets appear here once the chain can be read.</p>
+      </div>
+
+      <div id="buy-panel" hidden>
+        <div class="flow" style="margin-top: 20px">
+          <section>
+            <label class="dim" for="payout">You buy</label>
+            <div class="bigfield">
+              <input id="payout" inputmode="decimal" autocomplete="off" value="1,000" />
+              <span class="dim">SHIDEN</span>
+            </div>
+            <span class="small dim">Most per purchase <span id="most">–</span></span>
+            <p class="problem" id="problem" role="alert" hidden></p>
+          </section>
+
+          <section class="flow-split" aria-label="This purchase as part of the round">
+            <span class="small"
+              ><strong id="left">–</strong> <span class="dim">left this round</span></span
+            >
+            <div class="dots grid" id="round-dots" aria-hidden="true"></div>
+            <span class="small"
+              ><strong class="lit" id="portion">–</strong>
+              <span class="dim">of the round is this purchase</span></span
+            >
+          </section>
+
+          <section class="receipt">
+            <span class="dim">You pay, in <span id="asset">–</span></span>
+            <span class="figure number" id="cost">–</span>
+            <div class="facts small">
+              <div><span class="dim">Bond price</span><span id="price">–</span></div>
+              <div>
+                <span class="dim">Highest price you accept</span><span id="max-price">–</span>
+              </div>
+              <div><span class="dim">KNTQ rebate, vesting too</span><span id="rebate">–</span></div>
+              <div id="wrap-row" hidden>
+                <span class="dim">Wrapped into WHYPE first</span><span id="wrap">–</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="stack" style="margin-top: 20px">
+          <div class="between">
+            <strong>Vesting</strong>
+            <span class="small dim">Unlocks evenly. Claim whenever you like.</span>
+          </div>
+          <div class="choices ladder days" id="days"></div>
+        </div>
+
+        <div class="actions">
+          <p class="small dim">
+            Paying with HYPE adds a wallet step that wraps it. If the price passes your limit before
+            your purchase lands, it is cancelled. Each purchase raises the price for the next buyer,
+            and time without purchases lowers it. Bonds never mint new tokens.
+          </p>
+          <button class="button primary wide" id="buy">Buy bond</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <section class="stack table">
+          <div class="between">
+            <h2>My bonds</h2>
+            <span class="small dim">Each bond is claimed separately</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Bond</th>
+                <th scope="col">Bought</th>
+                <th scope="col">Vested</th>
+                <th scope="col">Claimable now</th>
+                <th scope="col">Rebate now, KNTQ</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="bonds"></tbody>
+          </table>
+          <p class="dim" id="no-bonds">Connect a wallet to see bonds you have bought.</p>
+        </section>
+      </div>
+    </main>
+    <p class="status" id="status" role="status"></p>
+  </body>
+</html>

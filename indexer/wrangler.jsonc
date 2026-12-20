@@ -1,0 +1,12 @@
+// A separate worker from the site, so shiden.tech keeps serving plain files.
+{
+  "name": "shiden-indexer",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-16",
+  // Every minute, the shortest interval Cloudflare offers.
+  "triggers": { "crons": ["* * * * *"] },
+  // `database_id` is filled in when the database is created at launch.
+  "d1_databases": [{ "binding": "DB", "database_name": "shiden-indexer", "database_id": "" }],
+  // Filled in at launch, once the contracts are deployed. RPC_URL is set as a secret.
+  "vars": { "NFT": "", "START_BLOCK": "" }
+}

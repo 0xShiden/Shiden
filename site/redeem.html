@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redeem · Shiden</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/redeem.ts"></script>
+  </head>
+  <body>
+    <header id="header"></header>
+    <main class="compact">
+      <div class="split">
+        <section class="stack">
+          <h1 class="title">Sell an NFT to the pool</h1>
+          <p class="lede">
+            The pool buys NFTs with the KNTQ it holds and destroys them. It never promises a price.
+          </p>
+
+          <strong>1. Choose the NFT to sell</strong>
+          <div class="choices" id="choices"></div>
+          <p class="dim" id="empty">Connect a wallet that holds a Shiden NFT.</p>
+
+          <label for="minimum"><strong>2. Set the least you will accept</strong></label>
+          <div class="field">
+            <input id="minimum" inputmode="decimal" autocomplete="off" />
+            <span class="dim">KNTQ</span>
+          </div>
+          <p class="small dim">A lower price cancels the sale instead of paying you less.</p>
+
+          <p class="warning">
+            <strong>The NFT is destroyed.</strong> It stops earning for good and cannot be
+            recovered.
+          </p>
+          <label class="check">
+            <input type="checkbox" id="understood" />
+            <span
+              >I understand that <span id="understood-name">this NFT</span> will be destroyed for
+              good.</span
+            >
+          </label>
+        </section>
+
+        <section class="stack panel">
+          <h2 class="statement">
+            The pool holds <span class="number" id="pool-balance">–</span> KNTQ.
+            <span class="loaded-only" style="display: block"
+              ><span id="taker">–</span> takes <span class="number lit" id="payout">–</span> of
+              it.</span
+            >
+          </h2>
+          <div class="dotfield share" id="share-dots" aria-hidden="true"></div>
+          <div class="between small dim">
+            <strong class="lit loaded-only">Your share, <span id="share">–</span></strong>
+            <span>Each dot is <span id="per-dot">–</span> KNTQ</span>
+          </div>
+          <div class="facts">
+            <div><span class="dim">Your payout</span><span id="payout-line">–</span></div>
+            <div><span class="dim">Pool balance</span><span id="pool-after">–</span></div>
+            <div><span class="dim">Total weight</span><span id="weight-after">–</span></div>
+            <div><span class="dim">Price for everyone else</span><span id="price">–</span></div>
+          </div>
+          <div class="actions">
+            <p class="small dim">
+              <span id="staked-note"></span> No market price is used, so the payout cannot be
+              manipulated.
+            </p>
+            <button class="button primary wide" id="sell" disabled>Sell</button>
+          </div>
+          <p class="between small dim">
+            <span>Two wallet steps: approve the pool to take this NFT, then sell.</span>
+            <a href="nfts.html">Keep it instead</a>
+          </p>
+        </section>
+      </div>
+    </main>
+    <p class="status" id="status" role="status"></p>
+  </body>
+</html>
